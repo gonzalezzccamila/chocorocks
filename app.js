@@ -23,7 +23,7 @@ const CONFIG = {
   pasosDespues: [
     "Te respondemos en menos de 24 horas para confirmar la fecha.",
     "Reservás con una seña del 50% por transferencia en las 5 horas siguientes a la confirmación.",
-    "Retirás en Belgrano o te lo mandamos por motomensajería (el costo depende de la zona).",
+    "Retirás en Belgrano o la mandás a buscar en auto (Uber o Cabify), a tu cargo.",
   ],
 
   // Sección de Navidad, arriba de todo. activa: false = no se muestra.
@@ -34,6 +34,8 @@ const CONFIG = {
     texto: "En Navidad hace 35 grados. Después de comer, un postre frío: pavlova de frutos rojos, key lime o cheesecake de frutos rojos, hechos por Vicky. Se retiran o se envían el 23 o el 24 de diciembre.",
     productos: ["Pavlova de frutos rojos", "Key lime pie", "Cheesecake de frutos rojos"],
     completa: false,
+    // Regalo de estreno de la web: se muestra en la sección y se anota en el WhatsApp del pedido. Vacío = no hay regalo.
+    regalo: "Regalo de estreno: los pedidos que se hacen por la web hasta el 20 de diciembre llevan cookies de Vicky de regalo.",
     abre: "2026-12-04",   // antes de esta fecha dice "Pedidos desde el viernes 4 de diciembre"
     cierra: "2026-12-20", // último día de pedidos; después la sección se oculta
   },
@@ -258,6 +260,7 @@ function navidadHTML() {
       <h2>${esc(n.titulo)}</h2>
       <p class="cat-intro">${esc(n.texto)}</p>
       <p class="navidad-estado">${esc(estado)}</p>
+      ${n.regalo && !n.completa ? `<p class="navidad-regalo">${esc(n.regalo)}</p>` : ""}
       <div class="grid">${list.map(tileHTML).join("")}</div>
     </section>`;
 }
@@ -645,6 +648,12 @@ function orderForm() {
   return { name, date, delivery, note, error };
 }
 
+function regaloVigente() {
+  const n = CONFIG.navidad;
+  const hoy = new Date().toISOString().slice(0, 10);
+  return !!(n && n.activa && n.regalo && !n.completa && (!n.cierra || hoy <= n.cierra));
+}
+
 function whatsappLink() {
   const f = orderForm();
   const lines = ORDER.map((it) => {
@@ -655,6 +664,7 @@ function whatsappLink() {
     f.date ? `Fecha: ${prettyDate(f.date)}` : "",
     f.delivery ? `Entrega: ${f.delivery}` : "",
     f.note ? `Comentario: ${f.note}` : "",
+    regaloVigente() ? "Pedido hecho en la web: lleva las cookies de regalo." : "",
   ].filter(Boolean).join("\n");
   const text = `Hola, Chocorocks. Soy ${f.name}. Quiero hacer este pedido:\n\n${lines.join("\n")}\n\nTotal: ${money(orderTotal())}\n\n${extra}\n\n¿Tienen lugar para esa fecha?`;
   return `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(text)}`;
