@@ -449,6 +449,56 @@
     "limon",
     "limón"
    ]
+  },
+  {
+   "ingrediente": "frutilla",
+   "buscar": "frutilla",
+   "tiene": [
+    "frutilla"
+   ],
+   "no_tiene": [
+    "congelad",
+    "mermelada",
+    "yogur",
+    "helado",
+    "jugo",
+    "gelatina",
+    "galletit",
+    "alfajor",
+    "postre",
+    "leche",
+    "bebida",
+    "licuado",
+    "flan",
+    "dulce",
+    "esencia"
+   ],
+   "empieza": [
+    "frutilla"
+   ]
+  },
+  {
+   "ingrediente": "arándanos",
+   "buscar": "arandanos",
+   "tiene": [
+    "arandano|arándano"
+   ],
+   "no_tiene": [
+    "congelad",
+    "deshidrat",
+    "mermelada",
+    "yogur",
+    "jugo",
+    "galletit",
+    "barra",
+    "cereal",
+    "seco",
+    "secos"
+   ],
+   "empieza": [
+    "arandano",
+    "arándano"
+   ]
   }
  ]
 }
