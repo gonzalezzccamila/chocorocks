@@ -35,9 +35,9 @@ const CONFIG = {
     productos: ["Pavlova de frutos rojos", "Key lime pie", "Cheesecake de frutos rojos"],
     completa: false,
     // Regalo de estreno de la web: se muestra en la sección y se anota en el WhatsApp del pedido. Vacío = no hay regalo.
-    regalo: "Regalo de estreno: los pedidos que se hacen por la web hasta el 20 de diciembre llevan cookies de Vicky de regalo.",
+    regalo: "Regalo de estreno: los pedidos que se hacen por la web hasta el 22 de diciembre llevan cookies de Vicky de regalo.",
     abre: "2026-12-04",   // antes de esta fecha dice "Pedidos desde el viernes 4 de diciembre"
-    cierra: "2026-12-20", // último día de pedidos; después la sección se oculta
+    cierra: "2026-12-22", // último día de pedidos; después la sección se oculta
   },
 };
 
@@ -253,7 +253,7 @@ function navidadHTML() {
   if (!list.length) return "";
   const estado = n.completa ? "Agenda de Navidad completa. ¡Gracias!"
     : n.abre && hoy < n.abre ? "Pedidos desde el viernes 4 de diciembre."
-    : "Pedidos hasta el 20 de diciembre.";
+    : "Pedidos hasta el 22 de diciembre.";
   return `
     <section class="cat navidad" id="${NAVIDAD_ID}">
       <p class="kicker">Para la mesa de Navidad</p>
