@@ -56,3 +56,9 @@ En `app.js`, arriba de todo (`CONFIG`), sin tocar el HTML:
 ```
 python scripts/actualizar_respaldo.py
 ```
+
+## Precios del súper (automático, sin IA)
+
+Todos los lunes a las 6:17 un proceso lee los precios de los insumos en Día, Carrefour, Jumbo, Disco y Vea y los guarda en `datos-precios/historial.csv`. El resumen de la última corrida está en `datos-precios/ultima-corrida.md`. La tarea de precios de reposición de las 7:37 parte de ahí y solo busca a mano lo que no está en el súper (por ejemplo, el chocolate Callebaut).
+
+Para sumar o cambiar un insumo: `datos-precios/lista.json`.

@@ -39,11 +39,20 @@ const CONFIG = {
   navidad: {
     activa: true,
     titulo: "Navidad de verano",
-    texto: "En Navidad hace 35 grados. Después de comer, un postre frío: pavlova de frutos rojos, key lime o cheesecake de frutos rojos, hechos por Vicky. Se retiran o se envían el 23 o el 24 de diciembre.",
+    texto: "En Navidad hace 35 grados. Después de comer, un postre frío: pavlova de frutos rojos, key lime o cheesecake de frutos rojos, hechos por Vicky. Se retiran o se mandan a buscar el 23 o el 24 de diciembre.",
     productos: ["Pavlova de frutos rojos", "Key lime pie", "Cheesecake de frutos rojos"],
     completa: false,
     abre: "2026-12-04",   // antes de esta fecha dice "Pedidos desde el viernes 4 de diciembre"
-    cierra: "2026-12-22", // último día de pedidos; después la sección se oculta
+    cierra: "2026-12-22", // último día de pedidos de Navidad
+    // Fin de año: del 23 al 27/12 la misma sección pasa a Año Nuevo (entregas 30 y 31/12). Sin regalo de cookies.
+    // Para no hacerlo: borrar este bloque "anioNuevo" y la sección se oculta después del 22/12 como antes.
+    anioNuevo: {
+      kicker: "Para la mesa de Año Nuevo",
+      titulo: "Fin de año de verano",
+      texto: "El 31 también hace calor. Pavlova de frutos rojos, key lime o cheesecake de frutos rojos, hechos por Vicky. Se retiran o se mandan a buscar el 30 o el 31 de diciembre.",
+      cierra: "2026-12-27",
+      estado: "Pedidos hasta el 27 de diciembre.",
+    },
   },
 };
 
@@ -254,17 +263,20 @@ function navidadHTML() {
   const n = CONFIG.navidad;
   if (!n || !n.activa) return "";
   const hoy = new Date().toISOString().slice(0, 10);
-  if (n.cierra && hoy > n.cierra) return "";
+  const an = n.anioNuevo && n.cierra && hoy > n.cierra ? n.anioNuevo : null;
+  if (an && hoy > an.cierra) return "";
+  if (!an && n.cierra && hoy > n.cierra) return "";
   const list = n.productos.map((name) => PRODUCTS.find((p) => p.name === name)).filter(Boolean);
   if (!list.length) return "";
-  const estado = n.completa ? "Agenda de Navidad completa. ¡Gracias!"
+  const estado = n.completa ? (an ? "Agenda de fin de año completa. ¡Gracias!" : "Agenda de Navidad completa. ¡Gracias!")
+    : an ? an.estado
     : n.abre && hoy < n.abre ? "Pedidos desde el viernes 4 de diciembre."
     : "Pedidos hasta el 22 de diciembre.";
   return `
     <section class="cat navidad" id="${NAVIDAD_ID}">
-      <p class="kicker">Para la mesa de Navidad</p>
-      <h2>${esc(n.titulo)}</h2>
-      <p class="cat-intro">${esc(n.texto)}</p>
+      <p class="kicker">${esc(an ? an.kicker : "Para la mesa de Navidad")}</p>
+      <h2>${esc(an ? an.titulo : n.titulo)}</h2>
+      <p class="cat-intro">${esc(an ? an.texto : n.texto)}</p>
       <p class="navidad-estado">${esc(estado)}</p>
       <div class="grid">${list.map(tileHTML).join("")}</div>
     </section>`;
@@ -303,7 +315,7 @@ function render() {
   const first = sections[0] && sections[0].carousel ? [sections.shift()] : [];
   const navidad = navidadHTML();
   main.innerHTML = navidad + first.map(sectionHTML).join("") + (builder ? builderHTML(builder) : "") + sections.map(sectionHTML).join("");
-  const tabs = [...(navidad ? [{ id: NAVIDAD_ID, name: "Navidad" }] : []), ...first, ...(builder ? [{ id: BUILDER.id, name: BUILDER.tab }] : []), ...sections];
+  const tabs = [...(navidad ? [{ id: NAVIDAD_ID, name: CONFIG.navidad.anioNuevo && new Date().toISOString().slice(0, 10) > CONFIG.navidad.cierra ? "Año Nuevo" : "Navidad" }] : []), ...first, ...(builder ? [{ id: BUILDER.id, name: BUILDER.tab }] : []), ...sections];
   $("#tabs").innerHTML = tabs.map((s) => `<a class="tab" href="#${esc(s.id)}">${esc(s.name)}</a>`).join("");
 }
 
