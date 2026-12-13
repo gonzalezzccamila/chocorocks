@@ -456,8 +456,17 @@ function stepsHTML() {
 
 function unitPrice(ids) { return ids.reduce((sum, id) => sum + (BY_ID.get(id)?.precio || 0), 0); }
 
+function chocolateGramos(ids) {
+  const t = window.CHOCOLATE_GRAMOS || {};
+  return ids.reduce((sum, id) => sum + (t[id] ?? t[id.replace(/^(brownie-\d+)-.*/, "$1-*")] ?? 0), 0);
+}
+
 function refreshConfig() {
   normalize();
+  const g = Math.round(chocolateGramos(selectedIds()) / 10) * 10;
+  const choco = $("#config-choco");
+  choco.hidden = !g;
+  choco.textContent = g ? `Lleva ${g >= 1000 ? (g / 1000).toLocaleString("es-AR") + " kg" : g + " g"} de chocolate belga Callebaut.` : "";
   $("#config-steps").innerHTML = stepsHTML();
   $("#config-qty").textContent = current.qty;
   const missing = missingRellenos();
