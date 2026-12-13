@@ -4,9 +4,6 @@ on:
   schedule:
     - cron: "17 9 * * 1" # lunes 6:17 de Buenos Aires, antes de la tarea de precios de las 7:37
   workflow_dispatch:
-  push:
-    branches: [claude/project-thread-dk7uns]
-    paths: [scripts/precios_super.py, datos-precios/lista.json, .github/workflows/precios-super.yml]
 
 permissions:
   contents: write
