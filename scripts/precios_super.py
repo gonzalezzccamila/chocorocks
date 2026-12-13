@@ -91,6 +91,10 @@ def buscar_vtex(base, ins):
                 if not cant:
                     continue
                 # Precio de lista (sin promo), como pide la regla de Camila.
+                # Jumbo, Disco y Vea a veces mandan un "precio de lista" roto (decenas de veces
+                # el precio real). Si el de lista es más del triple, se usa el precio real.
+                if lista > precio * 3:
+                    lista = 0
                 ref = max(precio, lista)
                 base_u = 1000 if uni in ("g", "ml") else 1
                 candidatos.append({
