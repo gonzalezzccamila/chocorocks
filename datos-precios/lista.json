@@ -338,6 +338,115 @@
     "galletit",
     "oreo"
    ]
+  },
+  {
+   "ingrediente": "frutos rojos congelados",
+   "buscar": "frutos rojos congelados",
+   "tiene": [
+    "frutos rojos|mix de frutos|berries"
+   ],
+   "no_tiene": [
+    "helado",
+    "yogur",
+    "mermelada",
+    "jugo",
+    "galletit",
+    "barra",
+    "cereal",
+    "alfajor"
+   ],
+   "empieza": [
+    "frutos rojos",
+    "mix",
+    "berries",
+    "frutas"
+   ]
+  },
+  {
+   "ingrediente": "gelatina sin sabor",
+   "buscar": "gelatina sin sabor",
+   "tiene": [
+    "gelatina",
+    "sin sabor"
+   ],
+   "no_tiene": [],
+   "empieza": [
+    "gelatina"
+   ]
+  },
+  {
+   "ingrediente": "maicena",
+   "buscar": "almidon de maiz",
+   "tiene": [
+    "almidon|almidón|maicena"
+   ],
+   "no_tiene": [
+    "galletit",
+    "alfajor"
+   ],
+   "empieza": [
+    "almidon",
+    "almidón",
+    "maicena"
+   ]
+  },
+  {
+   "ingrediente": "aceite",
+   "buscar": "aceite girasol",
+   "tiene": [
+    "aceite",
+    "girasol"
+   ],
+   "no_tiene": [
+    "aerosol",
+    "spray",
+    "rocio",
+    "rocío"
+   ],
+   "empieza": [
+    "aceite"
+   ]
+  },
+  {
+   "ingrediente": "azúcar rubia",
+   "buscar": "azucar rubia",
+   "tiene": [
+    "rubia"
+   ],
+   "no_tiene": [],
+   "empieza": [
+    "azucar",
+    "azúcar"
+   ]
+  },
+  {
+   "ingrediente": "limón",
+   "buscar": "limon",
+   "tiene": [
+    "limon|limón"
+   ],
+   "no_tiene": [
+    "jugo",
+    "exprimido",
+    "helado",
+    "galletit",
+    "agua",
+    "gaseosa",
+    "bebida",
+    "jabon",
+    "jabón",
+    "detergente",
+    "limpiador",
+    "esencia",
+    "mermelada",
+    "alfajor",
+    "yogur",
+    "pure"
+   ],
+   "empieza": [
+    "limon",
+    "limón"
+   ]
   }
  ]
 }
