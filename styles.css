@@ -264,3 +264,4 @@ a { color: var(--turquoise-d); }
 .navidad h2 { margin-top: 2px; }
 .navidad-estado { display: inline-block; margin: 10px 0 0; padding: 4px 12px; border-radius: 999px; background: var(--turquoise); color: #fff; font-size: var(--s1); font-weight: 600; }
 .navidad-regalo { margin: 10px 0 0; font-size: var(--s1); color: var(--ink); }
+.estreno-regalo { margin: 12px 0 0; padding: 10px 14px; border-radius: 12px; background: #e8ece9; font-size: var(--s1); color: var(--ink); }

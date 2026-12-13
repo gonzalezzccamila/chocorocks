@@ -26,6 +26,14 @@ const CONFIG = {
     "Retirás en Belgrano o la mandás a buscar en auto (Uber o Cabify), a tu cargo.",
   ],
 
+  // Regalo de estreno de la web (aparte de Navidad): se muestra arriba, debajo de los datos, y se anota en el WhatsApp del pedido.
+  // Solo entre "desde" y "hasta" (inclusive). texto vacío = no hay regalo.
+  estreno: {
+    texto: "Regalo de estreno: si pedís por la web esta primera semana, hasta el domingo 20 de diciembre, te llevás cookies de Vicky de regalo.",
+    desde: "2026-12-14",
+    hasta: "2026-12-20",
+  },
+
   // Sección de Navidad, arriba de todo. activa: false = no se muestra.
   // completa: true cuando ya no entran más pedidos de Navidad (la capacidad es interna, no se anuncia).
   navidad: {
@@ -34,8 +42,6 @@ const CONFIG = {
     texto: "En Navidad hace 35 grados. Después de comer, un postre frío: pavlova de frutos rojos, key lime o cheesecake de frutos rojos, hechos por Vicky. Se retiran o se mandan a buscar el 23 o el 24 de diciembre.",
     productos: ["Pavlova de frutos rojos", "Key lime pie", "Cheesecake de frutos rojos"],
     completa: false,
-    // Regalo de estreno de la web: se muestra en la sección y se anota en el WhatsApp del pedido. Vacío = no hay regalo.
-    regalo: "Regalo de estreno: los pedidos que se hacen por la web hasta el 22 de diciembre llevan cookies de Vicky de regalo.",
     abre: "2026-12-04",   // antes de esta fecha dice "Pedidos desde el viernes 4 de diciembre"
     cierra: "2026-12-22", // último día de pedidos de Navidad
     // Fin de año: del 23 al 27/12 la misma sección pasa a Año Nuevo (entregas 30 y 31/12). Sin regalo de cookies.
@@ -272,12 +278,12 @@ function navidadHTML() {
       <h2>${esc(an ? an.titulo : n.titulo)}</h2>
       <p class="cat-intro">${esc(an ? an.texto : n.texto)}</p>
       <p class="navidad-estado">${esc(estado)}</p>
-      ${n.regalo && !n.completa && !an ? `<p class="navidad-regalo">${esc(n.regalo)}</p>` : ""}
       <div class="grid">${list.map(tileHTML).join("")}</div>
     </section>`;
 }
 
 function render() {
+  renderEstreno();
   const main = $("#catalogo");
   const builder = PRODUCTS.find((p) => p.builder);
   const top = PRODUCTS.filter((p) => p.rank > 0 && p !== builder).slice(0, 6);
@@ -661,9 +667,15 @@ function orderForm() {
 }
 
 function regaloVigente() {
-  const n = CONFIG.navidad;
+  const e = CONFIG.estreno;
   const hoy = new Date().toISOString().slice(0, 10);
-  return !!(n && n.activa && n.regalo && !n.completa && (!n.cierra || hoy <= n.cierra));
+  return !!(e && e.texto && (!e.desde || hoy >= e.desde) && (!e.hasta || hoy <= e.hasta));
+}
+
+function renderEstreno() {
+  const el = document.getElementById("estreno-regalo");
+  if (!el) return;
+  if (regaloVigente()) { el.textContent = CONFIG.estreno.texto; el.hidden = false; } else { el.hidden = true; }
 }
 
 function whatsappLink() {
