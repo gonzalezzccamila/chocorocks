@@ -35,11 +35,11 @@ const CONFIG = {
     productos: ["Pavlova de frutos rojos", "Key lime pie", "Cheesecake de frutos rojos"],
     completa: false,
     // Regalo de estreno de la web: se muestra en la sección y se anota en el WhatsApp del pedido. Vacío = no hay regalo.
-    regalo: "Regalo de estreno: los pedidos que se hacen por la web hasta el 20 de diciembre llevan cookies de Vicky de regalo.",
+    regalo: "Regalo de estreno: los pedidos que se hacen por la web hasta el 22 de diciembre llevan cookies de Vicky de regalo.",
     abre: "2026-12-04",   // antes de esta fecha dice "Pedidos desde el viernes 4 de diciembre"
-    cierra: "2026-12-20", // último día de pedidos de Navidad
-    // Fin de año: del 21 al 27/12 la misma sección pasa a Año Nuevo (entregas 30 y 31/12). Sin regalo de cookies.
-    // Para no hacerlo: borrar este bloque "anioNuevo" y la sección se oculta después del 20/12 como antes.
+    cierra: "2026-12-22", // último día de pedidos de Navidad
+    // Fin de año: del 23 al 27/12 la misma sección pasa a Año Nuevo (entregas 30 y 31/12). Sin regalo de cookies.
+    // Para no hacerlo: borrar este bloque "anioNuevo" y la sección se oculta después del 22/12 como antes.
     anioNuevo: {
       kicker: "Para la mesa de Año Nuevo",
       titulo: "Fin de año de verano",
@@ -265,7 +265,7 @@ function navidadHTML() {
   const estado = n.completa ? (an ? "Agenda de fin de año completa. ¡Gracias!" : "Agenda de Navidad completa. ¡Gracias!")
     : an ? an.estado
     : n.abre && hoy < n.abre ? "Pedidos desde el viernes 4 de diciembre."
-    : "Pedidos hasta el 20 de diciembre.";
+    : "Pedidos hasta el 22 de diciembre.";
   return `
     <section class="cat navidad" id="${NAVIDAD_ID}">
       <p class="kicker">${esc(an ? an.kicker : "Para la mesa de Navidad")}</p>
