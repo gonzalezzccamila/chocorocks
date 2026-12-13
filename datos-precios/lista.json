@@ -1,5 +1,5 @@
 {
- "_nota": "Insumos que se vigilan. 'buscar' es lo que se escribe en el buscador del súper; 'tiene' son palabras que el nombre del producto TIENE que tener; 'no_tiene' descarta productos parecidos. Cambiar acá si cambia la marca.",
+ "_nota": "Insumos que se vigilan. 'buscar' es lo que se escribe en el buscador del súper; 'tiene' son palabras que el nombre del producto TIENE que tener; 'no_tiene' descarta productos parecidos. Cambiar acá si cambia la marca. 'empieza' = con qué palabras tiene que empezar el nombre (evita medialunas de manteca y parecidos).",
  "insumos": [
   {
    "ingrediente": "chocolate cobertura amargo",
@@ -15,7 +15,13 @@
     "alfajor",
     "galletit"
    ],
-   "_nota": "Callebaut no se vende en súper: este es el de súper como referencia. Callebaut lo sigue cotizando la tarea del lunes."
+   "_nota": "Callebaut no se vende en súper: este es el de súper como referencia. Callebaut lo sigue cotizando la tarea del lunes.",
+   "empieza": [
+    "chocolate",
+    "cobertura",
+    "baño de reposteria",
+    "bano de reposteria"
+   ]
   },
   {
    "ingrediente": "manteca",
@@ -37,6 +43,9 @@
     "vegetal",
     "ghee",
     "clarificada"
+   ],
+   "empieza": [
+    "manteca"
    ]
   },
   {
@@ -53,6 +62,10 @@
     "corporal",
     "cabello",
     "descremada"
+   ],
+   "empieza": [
+    "crema de leche",
+    "crema"
    ]
   },
   {
@@ -67,6 +80,9 @@
     "saborizado",
     "ciboulette",
     "salmón"
+   ],
+   "empieza": [
+    "queso"
    ]
   },
   {
@@ -86,6 +102,12 @@
     "grana",
     "oblea",
     "barrita"
+   ],
+   "empieza": [
+    "chocolate",
+    "cobertura",
+    "baño de reposteria",
+    "bano de reposteria"
    ]
   },
   {
@@ -99,6 +121,9 @@
     "chocolate",
     "codorniz",
     "kinder"
+   ],
+   "empieza": [
+    "huevo"
    ]
   },
   {
@@ -112,6 +137,9 @@
     "alfajor",
     "helado",
     "galletit"
+   ],
+   "empieza": [
+    "dulce de leche"
    ]
   },
   {
@@ -120,7 +148,10 @@
    "tiene": [
     "impalpable"
    ],
-   "no_tiene": []
+   "no_tiene": [],
+   "empieza": [
+    "azucar"
+   ]
   },
   {
    "ingrediente": "leche condensada",
@@ -130,6 +161,9 @@
    ],
    "no_tiene": [
     "light"
+   ],
+   "empieza": [
+    "leche condensada"
    ]
   },
   {
@@ -149,6 +183,9 @@
     "light",
     "glas",
     "vainill"
+   ],
+   "empieza": [
+    "azucar"
    ]
   },
   {
@@ -164,6 +201,10 @@
     "galletit",
     "azúcar",
     "azucar"
+   ],
+   "empieza": [
+    "esencia",
+    "extracto"
    ]
   },
   {
@@ -179,6 +220,9 @@
     "maíz",
     "maiz",
     "pizza"
+   ],
+   "empieza": [
+    "harina"
    ]
   },
   {
@@ -192,6 +236,9 @@
     "chocolate",
     "galletit",
     "bebida"
+   ],
+   "empieza": [
+    "cacao"
    ]
   },
   {
@@ -204,6 +251,9 @@
    "no_tiene": [
     "galletit",
     "alfajor"
+   ],
+   "empieza": [
+    "coco"
    ]
   },
   {
@@ -212,7 +262,11 @@
    "tiene": [
     "chocolinas"
    ],
-   "no_tiene": []
+   "no_tiene": [],
+   "empieza": [
+    "galletit",
+    "chocolinas"
+   ]
   },
   {
    "ingrediente": "nueces",
@@ -229,6 +283,10 @@
     "caju",
     "cáscara",
     "cascara"
+   ],
+   "empieza": [
+    "nuez",
+    "nueces"
    ]
   },
   {
@@ -238,7 +296,10 @@
     "polvo",
     "hornear"
    ],
-   "no_tiene": []
+   "no_tiene": [],
+   "empieza": [
+    "polvo"
+   ]
   },
   {
    "ingrediente": "leche",
@@ -254,6 +315,9 @@
     "larga vida infantil",
     "dulce",
     "fermentada"
+   ],
+   "empieza": [
+    "leche"
    ]
   },
   {
@@ -269,6 +333,10 @@
     "banad",
     "golden",
     "torta"
+   ],
+   "empieza": [
+    "galletit",
+    "oreo"
    ]
   }
  ]

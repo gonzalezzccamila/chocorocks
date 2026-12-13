@@ -37,6 +37,8 @@ def cumple(nombre, ins):
     for palabra in ins["tiene"]:
         if not any(normal(p) in n for p in palabra.split("|")):
             return False
+    if ins.get("empieza") and not any(n.startswith(normal(p)) for p in ins["empieza"]):
+        return False
     return not any(normal(p) in n for p in ins["no_tiene"])
 
 
