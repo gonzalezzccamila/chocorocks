@@ -456,17 +456,16 @@ function stepsHTML() {
 
 function unitPrice(ids) { return ids.reduce((sum, id) => sum + (BY_ID.get(id)?.precio || 0), 0); }
 
-function chocolateGramos(ids) {
-  const t = window.CHOCOLATE_GRAMOS || {};
-  return ids.reduce((sum, id) => sum + (t[id] ?? t[id.replace(/^(brownie-\d+)-.*/, "$1-*")] ?? 0), 0);
+function llevaChocolateBelga(ids) {
+  const set = new Set(window.CHOCOLATE_BELGA || []);
+  return ids.some((id) => set.has(id) || set.has(id.replace(/^(brownie-\d+)-.*/, "$1-*")));
 }
 
 function refreshConfig() {
   normalize();
-  const g = Math.round(chocolateGramos(selectedIds()) / 10) * 10;
   const choco = $("#config-choco");
-  choco.hidden = !g;
-  choco.textContent = g ? `Lleva ${g >= 1000 ? (g / 1000).toLocaleString("es-AR") + " kg" : g + " g"} de chocolate belga Callebaut.` : "";
+  choco.hidden = !llevaChocolateBelga(selectedIds());
+  choco.textContent = choco.hidden ? "" : window.CHOCOLATE_FRASE;
   $("#config-steps").innerHTML = stepsHTML();
   $("#config-qty").textContent = current.qty;
   const missing = missingRellenos();
@@ -482,7 +481,7 @@ function openConfig(p) {
   if (!p.decos.length && p.sizes.length) sel.sizeRow = p.sizes[0].id;
   current = { product: p, sel, qty: 1 };
   $("#config-title").textContent = p.builder ? BUILDER.title : p.name;
-  $("#config-desc").textContent = p.desc;
+  $("#config-desc").textContent = String(p.desc || "").replace(/chocolate Callebaut/gi, "chocolate belga");
   const multi = p.base.length > 1;
   const meta = multi ? "" : metaText(p);
   $("#config-from").textContent = (multi ? "Desde " + money(minPrice(p)) : money(p.base[0].precio)) + (meta ? " · " + meta : "");
