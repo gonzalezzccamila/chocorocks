@@ -1,0 +1,24 @@
+{
+  "_nota": "Insumos que se vigilan. 'buscar' es lo que se escribe en el buscador del súper; 'tiene' son palabras que el nombre del producto TIENE que tener; 'no_tiene' descarta productos parecidos. Cambiar acá si cambia la marca.",
+  "insumos": [
+    {"ingrediente": "chocolate cobertura amargo", "buscar": "chocolate cobertura callebaut", "tiene": ["callebaut"], "no_tiene": ["blanco", "leche"]},
+    {"ingrediente": "manteca", "buscar": "manteca", "tiene": ["manteca"], "no_tiene": ["mani", "maní", "cacao", "galletit", "pasta", "untable"]},
+    {"ingrediente": "crema de leche", "buscar": "crema de leche", "tiene": ["crema", "leche"], "no_tiene": ["helado", "dulce", "vegetal", "facial", "corporal", "cabello"]},
+    {"ingrediente": "queso crema", "buscar": "queso crema", "tiene": ["queso", "crema"], "no_tiene": ["light", "saborizado", "ciboulette", "salmón"]},
+    {"ingrediente": "chocolate cobertura blanco", "buscar": "cobertura chocolate blanco", "tiene": ["blanco", "cobertura"], "no_tiene": []},
+    {"ingrediente": "huevo", "buscar": "huevos blancos", "tiene": ["huevo"], "no_tiene": ["pascua", "chocolate", "codorniz", "kinder"]},
+    {"ingrediente": "dulce de leche repostero", "buscar": "dulce de leche repostero", "tiene": ["dulce de leche", "repostero"], "no_tiene": ["alfajor", "helado", "galletit"]},
+    {"ingrediente": "azúcar impalpable", "buscar": "azucar impalpable", "tiene": ["impalpable"], "no_tiene": []},
+    {"ingrediente": "leche condensada", "buscar": "leche condensada", "tiene": ["condensada"], "no_tiene": ["light"]},
+    {"ingrediente": "azúcar", "buscar": "azucar comun", "tiene": ["azúcar|azucar"], "no_tiene": ["impalpable", "mascabo", "rubia", "negra", "edulcorante", "orgánica", "organica", "light", "glas", "vainill"]},
+    {"ingrediente": "vainilla", "buscar": "esencia de vainilla", "tiene": ["vainilla", "esencia|extracto"], "no_tiene": ["helado", "yogur", "galletit", "azúcar", "azucar"]},
+    {"ingrediente": "harina", "buscar": "harina 0000", "tiene": ["harina", "0000"], "no_tiene": ["leudante", "integral", "maíz", "maiz", "pizza"]},
+    {"ingrediente": "cacao amargo", "buscar": "cacao amargo", "tiene": ["cacao", "amargo"], "no_tiene": ["chocolate", "galletit", "bebida"]},
+    {"ingrediente": "coco rallado", "buscar": "coco rallado", "tiene": ["coco", "rallado"], "no_tiene": []},
+    {"ingrediente": "chocolinas", "buscar": "chocolinas", "tiene": ["chocolinas"], "no_tiene": []},
+    {"ingrediente": "nueces", "buscar": "nueces", "tiene": ["nuez|nueces"], "no_tiene": ["moscada", "mix", "pecan", "macadamia", "cajú", "caju"]},
+    {"ingrediente": "polvo de hornear", "buscar": "polvo de hornear", "tiene": ["polvo", "hornear"], "no_tiene": []},
+    {"ingrediente": "leche", "buscar": "leche entera", "tiene": ["leche", "entera"], "no_tiene": ["polvo", "condensada", "chocolat", "larga vida infantil", "dulce", "fermentada"]},
+    {"ingrediente": "galletitas oreo", "buscar": "oreo", "tiene": ["oreo"], "no_tiene": ["helado", "alfajor", "bañad", "banad", "golden", "torta"]}
+  ]
+}
