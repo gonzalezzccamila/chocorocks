@@ -158,7 +158,7 @@ function buildProducts(rows) {
   for (const r of rows) {
     r.kind = kindOf(r.tipo);
     BY_ID.set(r.id, r);
-    if (!map.has(r.prod)) map.set(r.prod, { name: r.prod, cat: r.cat, desc: r.desc, tags: [], fotos: [], rank: 0, rows: [] });
+    if (!map.has(r.prod)) map.set(r.prod, { name: r.prod, cat: r.cat, desc: (window.DESCRIPCIONES_WEB || {})[r.prod] || r.desc, tags: [], fotos: [], rank: 0, rows: [] });
     const p = map.get(r.prod);
     p.rows.push(r);
     if (r.rank > 0 && (!p.rank || r.rank < p.rank)) p.rank = r.rank;
@@ -456,16 +456,8 @@ function stepsHTML() {
 
 function unitPrice(ids) { return ids.reduce((sum, id) => sum + (BY_ID.get(id)?.precio || 0), 0); }
 
-function llevaChocolateBelga(ids) {
-  const set = new Set(window.CHOCOLATE_BELGA || []);
-  return ids.some((id) => set.has(id) || set.has(id.replace(/^(brownie-\d+)-.*/, "$1-*")));
-}
-
 function refreshConfig() {
   normalize();
-  const choco = $("#config-choco");
-  choco.hidden = !llevaChocolateBelga(selectedIds());
-  choco.textContent = choco.hidden ? "" : window.CHOCOLATE_FRASE;
   $("#config-steps").innerHTML = stepsHTML();
   $("#config-qty").textContent = current.qty;
   const missing = missingRellenos();
@@ -481,7 +473,7 @@ function openConfig(p) {
   if (!p.decos.length && p.sizes.length) sel.sizeRow = p.sizes[0].id;
   current = { product: p, sel, qty: 1 };
   $("#config-title").textContent = p.builder ? BUILDER.title : p.name;
-  $("#config-desc").textContent = String(p.desc || "").replace(/chocolate Callebaut/gi, "chocolate belga");
+  $("#config-desc").textContent = p.desc;
   const multi = p.base.length > 1;
   const meta = multi ? "" : metaText(p);
   $("#config-from").textContent = (multi ? "Desde " + money(minPrice(p)) : money(p.base[0].precio)) + (meta ? " · " + meta : "");

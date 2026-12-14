@@ -224,7 +224,6 @@ a { color: var(--turquoise-d); }
 .remove { border: 0; background: none; color: var(--turquoise-d); text-decoration: underline; min-height: 44px; padding: 0 4px; cursor: pointer; font-size: var(--s1); }
 .empty { color: var(--muted); }
 .sheet-from { font-weight: 600; color: var(--turquoise-d); }
-.sheet-choco { font-size: var(--s1); color: var(--ink); margin-top: 0; }
 
 /* Formulario del pedido */
 .field { display: flex; flex-direction: column; gap: 6px; }
