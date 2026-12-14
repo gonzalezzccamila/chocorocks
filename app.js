@@ -288,8 +288,11 @@ function render() {
   const builder = PRODUCTS.find((p) => p.builder);
   const top = PRODUCTS.filter((p) => p.rank > 0 && p !== builder).slice(0, 6);
   const rest = PRODUCTS.filter((p) => p !== builder);
-  const special = rest.filter((p) => p.tags.length);
-  const regular = rest.filter((p) => !p.tags.length);
+  // La sección de especiales (sin TACC, veganas, sin azúcar) aparece solo con 2 o más productos;
+  // con uno solo, ese producto queda en su categoría normal con su etiqueta.
+  const tagged = rest.filter((p) => p.tags.length);
+  const special = tagged.length >= 2 ? tagged : [];
+  const regular = rest.filter((p) => !special.includes(p));
   const sections = [];
   if (top.length) sections.push({ ...TOP, list: top, carousel: true });
   const known = new Set(CATEGORIES.map((c) => c.name));
