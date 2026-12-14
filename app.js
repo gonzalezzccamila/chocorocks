@@ -158,7 +158,7 @@ function buildProducts(rows) {
   for (const r of rows) {
     r.kind = kindOf(r.tipo);
     BY_ID.set(r.id, r);
-    if (!map.has(r.prod)) map.set(r.prod, { name: r.prod, cat: r.cat, desc: r.desc, tags: [], fotos: [], rank: 0, rows: [] });
+    if (!map.has(r.prod)) map.set(r.prod, { name: r.prod, cat: r.cat, desc: (window.DESCRIPCIONES_WEB || {})[r.prod] || r.desc, tags: [], fotos: [], rank: 0, rows: [] });
     const p = map.get(r.prod);
     p.rows.push(r);
     if (r.rank > 0 && (!p.rank || r.rank < p.rank)) p.rank = r.rank;
@@ -456,17 +456,8 @@ function stepsHTML() {
 
 function unitPrice(ids) { return ids.reduce((sum, id) => sum + (BY_ID.get(id)?.precio || 0), 0); }
 
-function chocolateGramos(ids) {
-  const t = window.CHOCOLATE_GRAMOS || {};
-  return ids.reduce((sum, id) => sum + (t[id] ?? t[id.replace(/^(brownie-\d+)-.*/, "$1-*")] ?? 0), 0);
-}
-
 function refreshConfig() {
   normalize();
-  const g = Math.round(chocolateGramos(selectedIds()) / 10) * 10;
-  const choco = $("#config-choco");
-  choco.hidden = !g;
-  choco.textContent = g ? `Lleva ${g >= 1000 ? (g / 1000).toLocaleString("es-AR") + " kg" : g + " g"} de chocolate belga Callebaut.` : "";
   $("#config-steps").innerHTML = stepsHTML();
   $("#config-qty").textContent = current.qty;
   const missing = missingRellenos();
