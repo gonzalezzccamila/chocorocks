@@ -45,6 +45,7 @@ const CONFIG = {
     abre: "2026-12-04",   // antes de esta fecha dice "Pedidos desde el viernes 4 de diciembre"
     cierra: "2026-12-22", // último día de pedidos de Navidad
     entregas: ["2026-12-23", "2026-12-24"], // días de retiro de Navidad: se aceptan hasta "cierra" aunque falten menos de 72 h
+    entregasTodoElCatalogo: true, // true: para esos días vale cualquier producto (regalos de Navidad); false: solo los "productos" de arriba
     // Fin de año: del 23 al 27/12 la misma sección pasa a Año Nuevo (entregas 30 y 31/12). Sin regalo de cookies.
     // Para no hacerlo: borrar este bloque "anioNuevo" y la sección se oculta después del 22/12 como antes.
     anioNuevo: {
@@ -658,7 +659,8 @@ function orderTotal() { return ORDER.reduce((s, it) => s + unitPrice(it.ids) * i
 const pad = (n) => String(n).padStart(2, "0");
 const isoDate = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 function minDate() { return isoDate(new Date(Date.now() + 72 * 3600 * 1000)); }
-/* Navidad: los postres de Navidad para el 23 o el 24 se aceptan hasta el día de cierre, aunque falten menos de 72 h. */
+/* Navidad: los pedidos para el 23 o el 24 se aceptan hasta el día de cierre, aunque falten menos de 72 h
+   (todo el catálogo o solo los postres de Navidad, según "entregasTodoElCatalogo"). */
 function navidadAbierta() {
   const n = CONFIG.navidad;
   return !!(n && n.activa && !n.completa && n.entregas && n.cierra && hoyLocal() <= n.cierra && (!n.abre || hoyLocal() >= n.abre));
@@ -666,7 +668,7 @@ function navidadAbierta() {
 function esPedidoDeNavidad(date) {
   const n = CONFIG.navidad;
   return navidadAbierta() && n.entregas.includes(date) && ORDER.length > 0
-    && ORDER.every((it) => n.productos.includes(describe(it.ids).name));
+    && (n.entregasTodoElCatalogo || ORDER.every((it) => n.productos.includes(describe(it.ids).name)));
 }
 function minDateInput() {
   const m = minDate();
