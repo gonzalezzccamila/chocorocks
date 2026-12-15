@@ -44,6 +44,8 @@ const CONFIG = {
     completa: false,
     abre: "2026-12-04",   // antes de esta fecha dice "Pedidos desde el viernes 4 de diciembre"
     cierra: "2026-12-22", // último día de pedidos de Navidad
+    entregas: ["2026-12-23", "2026-12-24"], // días de retiro de Navidad: se aceptan hasta "cierra" aunque falten menos de 72 h
+    entregasTodoElCatalogo: true, // true: para esos días vale cualquier producto (regalos de Navidad); false: solo los "productos" de arriba
     // Fin de año: del 23 al 27/12 la misma sección pasa a Año Nuevo (entregas 30 y 31/12). Sin regalo de cookies.
     // Para no hacerlo: borrar este bloque "anioNuevo" y la sección se oculta después del 22/12 como antes.
     anioNuevo: {
@@ -259,10 +261,16 @@ function builderHTML(p) {
 
 /* Navidad: pedidos con fecha de apertura y cierre. Los productos salen del catálogo (precio y foto en vivo). */
 const NAVIDAD_ID = "navidad";
+/* Fecha de hoy en hora de Argentina (la de la compu o el celular), no en UTC:
+   así los cortes (cookies hasta el 20, Navidad hasta el 22) terminan a la medianoche y no a las 21. */
+function hoyLocal() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
 function navidadHTML() {
   const n = CONFIG.navidad;
   if (!n || !n.activa) return "";
-  const hoy = new Date().toISOString().slice(0, 10);
+  const hoy = hoyLocal();
   const an = n.anioNuevo && n.cierra && hoy > n.cierra ? n.anioNuevo : null;
   if (an && hoy > an.cierra) return "";
   if (!an && n.cierra && hoy > n.cierra) return "";
@@ -318,7 +326,7 @@ function render() {
   const first = sections[0] && sections[0].carousel ? [sections.shift()] : [];
   const navidad = navidadHTML();
   main.innerHTML = navidad + first.map(sectionHTML).join("") + (builder ? builderHTML(builder) : "") + sections.map(sectionHTML).join("");
-  const tabs = [...(navidad ? [{ id: NAVIDAD_ID, name: CONFIG.navidad.anioNuevo && new Date().toISOString().slice(0, 10) > CONFIG.navidad.cierra ? "Año Nuevo" : "Navidad" }] : []), ...first, ...(builder ? [{ id: BUILDER.id, name: BUILDER.tab }] : []), ...sections];
+  const tabs = [...(navidad ? [{ id: NAVIDAD_ID, name: CONFIG.navidad.anioNuevo && hoyLocal() > CONFIG.navidad.cierra ? "Año Nuevo" : "Navidad" }] : []), ...first, ...(builder ? [{ id: BUILDER.id, name: BUILDER.tab }] : []), ...sections];
   $("#tabs").innerHTML = tabs.map((s) => `<a class="tab" href="#${esc(s.id)}">${esc(s.name)}</a>`).join("");
 }
 
@@ -651,6 +659,23 @@ function orderTotal() { return ORDER.reduce((s, it) => s + unitPrice(it.ids) * i
 const pad = (n) => String(n).padStart(2, "0");
 const isoDate = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 function minDate() { return isoDate(new Date(Date.now() + 72 * 3600 * 1000)); }
+/* Navidad: los pedidos para el 23 o el 24 se aceptan hasta el día de cierre, aunque falten menos de 72 h
+   (todo el catálogo o solo los postres de Navidad, según "entregasTodoElCatalogo"). */
+function navidadAbierta() {
+  const n = CONFIG.navidad;
+  return !!(n && n.activa && !n.completa && n.entregas && n.cierra && hoyLocal() <= n.cierra && (!n.abre || hoyLocal() >= n.abre));
+}
+function esPedidoDeNavidad(date) {
+  const n = CONFIG.navidad;
+  return navidadAbierta() && n.entregas.includes(date) && ORDER.length > 0
+    && (n.entregasTodoElCatalogo || ORDER.every((it) => n.productos.includes(describe(it.ids).name)));
+}
+function minDateInput() {
+  const m = minDate();
+  if (!navidadAbierta()) return m;
+  const primera = [...CONFIG.navidad.entregas].sort()[0];
+  return primera < m && primera >= hoyLocal() ? primera : m;
+}
 function prettyDate(iso) {
   const [y, m, d] = iso.split("-").map(Number);
   const day = new Date(y, m - 1, d).toLocaleDateString("es-AR", { weekday: "long" });
@@ -665,13 +690,15 @@ function orderForm() {
   if (!ORDER.length) error = "Todavía no agregaste nada.";
   else if (!name) error = "Decinos tu nombre.";
   else if (!date) error = "Elegí la fecha para la que lo necesitás.";
-  else if (date < minDate()) error = "Necesitamos al menos 72 horas. Elegí una fecha a partir del " + prettyDate(minDate()) + ".";
+  else if (date < minDate() && !esPedidoDeNavidad(date)) error = navidadAbierta() && CONFIG.navidad.entregas.includes(date)
+    ? "Para el " + prettyDate(date) + " solo tomamos los postres de Navidad. Para lo demás necesitamos 72 horas: elegí una fecha a partir del " + prettyDate(minDate()) + "."
+    : "Necesitamos al menos 72 horas. Elegí una fecha a partir del " + prettyDate(minDate()) + ".";
   return { name, date, delivery, note, error };
 }
 
 function regaloVigente() {
   const e = CONFIG.estreno;
-  const hoy = new Date().toISOString().slice(0, 10);
+  const hoy = hoyLocal();
   return !!(e && e.texto && (!e.desde || hoy >= e.desde) && (!e.hasta || hoy <= e.hasta));
 }
 
@@ -777,7 +804,7 @@ $("#send-order").addEventListener("click", (e) => {
   if (e.target.closest(".field, .step")) updateSend();
 }));
 $("#open-order").addEventListener("click", () => {
-  $("#order-date").min = minDate();
+  $("#order-date").min = minDateInput();
   renderOrder();
   showDialog($("#order"));
 });
